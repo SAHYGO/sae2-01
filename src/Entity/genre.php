@@ -4,12 +4,12 @@ namespace Entity;
 
 class genre
 {
-    private int $Id;
+    private int $id;
     private string $description;
 
     public function getId(): int
     {
-        return $this->Id;
+        return $this->id;
     }
 
     public function getDescription(): string
