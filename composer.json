@@ -19,7 +19,9 @@
             "email": "sacha.deutsche@etudiant.univ-reims.fr"
         }
     ],
-    "require": {},
+    "require": {
+      "ext-pdo": "*"
+    },
     "scripts": {
         "start:linux": [
             "Composer\\Config::disableProcessTimeout",
