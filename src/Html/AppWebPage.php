@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Html;
 
-use Html\Webpage;
+use Html\WebPage;
 
 class AppWebPage extends WebPage
 {
