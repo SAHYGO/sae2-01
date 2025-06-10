@@ -34,6 +34,7 @@ function findAllCategories(): array
 }
 
 $webPage = new AppWebPage('Jeux vidéo');
+
 $webPage->appendCssUrl('/css/index.css');
 
 $webPage->appendContent('<div class="section"><h2 class="section-title">Genres</h2><div class="list">');
