@@ -2,6 +2,7 @@
 
 namespace Html;
 
+
 trait StringEscaper {
     /**
      * Protects from special characters affecting the HTML webpage
