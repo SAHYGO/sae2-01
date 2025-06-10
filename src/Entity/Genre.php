@@ -2,7 +2,7 @@
 
 namespace Entity;
 
-class categorie
+class Genre
 {
     private int $id;
     private string $description;
@@ -16,5 +16,4 @@ class categorie
     {
         return $this->description;
     }
-
 }

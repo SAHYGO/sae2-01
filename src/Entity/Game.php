@@ -2,7 +2,7 @@
 
 namespace Entity;
 
-class jeux
+class Game
 {
     private int $id;
     private string $name;
