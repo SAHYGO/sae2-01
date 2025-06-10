@@ -33,9 +33,8 @@ function findAllCategories(): array
     return $stmt->fetchAll(PDO::FETCH_CLASS, Category::class);
 }
 
-$webPage = new AppWebPage();
+$webPage = new AppWebPage('Jeux vidéo');
 $webPage->appendCssUrl('/css/index.css');
-$webPage->appendContent('<h1 class="main-title">Jeux Vidéo</h1>');
 
 $webPage->appendContent('<div class="section"><h2 class="section-title">Genres</h2><div class="list">');
 foreach (findAllGenres() as $genre) {
