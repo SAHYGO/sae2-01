@@ -2,19 +2,18 @@
 
 namespace Entity;
 
-class categorie
+class Poster
 {
     private int $id;
-    private string $description;
+    private string $jpeg;
 
     public function getId(): int
     {
         return $this->id;
     }
 
-    public function getDescription(): string
+    public function getJpeg(): string
     {
-        return $this->description;
+        return $this->jpeg;
     }
-
 }

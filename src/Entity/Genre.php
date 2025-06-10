@@ -2,7 +2,7 @@
 
 namespace Entity;
 
-class genre
+class Genre
 {
     private int $id;
     private string $description;
