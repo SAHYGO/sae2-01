@@ -1,0 +1,80 @@
+html, body {
+    margin: 0;
+    padding: 5px;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-family: sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.header {
+    border: 1px solid black;
+    text-align: center;
+    padding: 10px;
+    background-color: #ddd;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.content {
+    border: 1px solid #ddd;
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.item-link:hover {
+    transition: ease-in-out 25ms;
+    transform: scale(1.02);
+    background-color: #86bcf8;
+}
+
+
+
+.section {
+    border: 1px solid black;
+    padding: 10px;
+
+}
+
+.section h2 {
+    margin-top: 0;
+    font-size: 1.2em;
+}
+
+.item-link {
+    border: 1px solid #007bff;
+    padding: 5px;
+    margin: 5px 0;
+    text-decoration: none;
+    display: block;
+    color: #000;
+    background-color: #eef;
+}
+
+
+.footer {
+    border: 1px solid black;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.8em;
+    background-color: #eee;
+}
+
+
+@media screen and (min-width: 800px) {
+    .content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
