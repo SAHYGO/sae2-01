@@ -31,17 +31,29 @@ SQL
      * d'un genre triés par ordre alphabétique.
      * @return array
      */
-    public static function findByCategoryId(int $gameId): array
+    public static function findByCategoryId(int $categoryId): array
     {
-        $game = MyPdo::getInstance()->prepare(
+        $category = MyPdo::getInstance()->prepare(
             <<<'SQL'
-SELECT gameId, categoryId
-FROM Game_category
-WHERE gameid = :id
+SELECT g.id, 
+       g.name, 
+       g.releaseYear, 
+       g.shortDescription, 
+       g.price, 
+       g.windows, 
+       g.linux, 
+       g.mac,  
+       g.metacritic,
+       g.developerId,
+       g.posterId
+FROM game g
+JOIN game_category gt ON (gt.gameId = g.id)
+WHERE categoryId = :id
+ORDER BY g.releaseYear, g.name
 SQL
         );
-        $game->execute([':id' => $gameId]);
-        return $game->fetchAll();
+        $category->execute([':id' => $categoryId]);
+        return $category->fetchAll();
     }
 
 }
