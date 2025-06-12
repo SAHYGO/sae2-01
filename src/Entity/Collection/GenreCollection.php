@@ -45,5 +45,34 @@ SQL
         $game->execute([':id' => $categoryId]);
         return $game->fetchAll();
     }
+
+    /** Méthode retournant un tableau contenant tous les jeux vidéo
+     * d'un genre triés par ordre alphabétique.
+     * @return array
+     */
+    public static function findByGenreId(int $genreId): array
+    {
+        $genre = MyPdo::getInstance()->prepare(
+            <<<'SQL'
+SELECT g.id, 
+       g.name, 
+       g.releaseYear, 
+       g.shortDescription, 
+       g.price, 
+       g.windows, 
+       g.linux, 
+       g.mac,  
+       g.metacritic,
+       g.developerId,
+       g.posterId
+FROM game g
+JOIN game_genre gg ON (gg.gameId = g.id)
+WHERE genreId = :id
+ORDER BY g.releaseYear, g.name
+SQL
+        );
+        $genre->execute([':id' => $genreId]);
+        return $genre->fetchAll();
+    }
 }
 

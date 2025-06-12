@@ -7,7 +7,7 @@ use Html\AppWebPage;
 
 require_once '../vendor/autoload.php';
 
-$categoryId = $_GET['id'];
+$categoryId =(int) $_GET['id'];
 
 $page = new AppWebPage('Liste des catégories');
 
@@ -17,12 +17,14 @@ $page->appendContent('<div class="section">');
 $page->appendContent('<h2 class="section-title">Catégories</h2>');
 $page->appendContent('<div class="list">');
 
-foreach (CategoryCollection::findByCategoryId($categoryId) as $category) {
-    $id = $category->getId();
-    $description = $page->escapeString($category->getDescription());
+foreach (CategoryCollection::findByCategoryId($categoryId) as $game) {
+    $id = $game['id'];
+    $name = $page->escapeString($game['name']);
+    $year = $game['releaseYear'];
+    $description = $game['shortDescription'];
 
     $page->appendContent(
-        "<a class='item-link' href='listGame.php?categoryId={$id}'>{$description}</a>"
+        "<a class='item-link' href='listGame.php?gameId={$id}'>{$name} ({$year}) {$description}</a>"
     );
 }
 
