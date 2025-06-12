@@ -7,21 +7,24 @@ use Html\AppWebPage;
 
 require_once '../vendor/autoload.php';
 
-$page = new AppWebPage('Liste des genres');
+$genreId =(int) $_GET['id'];
+$category =
 
+$page = new AppWebPage('Jeux vidéo : ');
 
 $page->appendCssUrl('/css/index.css');
 
 $page->appendContent('<div class="section">');
-$page->appendContent('<h2 class="section-title">Genres</h2>');
 $page->appendContent('<div class="list">');
 
-foreach (GenreCollection::findAll() as $genre) {
-    $id = $genre->getId();
-    $description = $page->escapeString($genre->getDescription());
+foreach (GenreCollection::findByGenreId($genreId) as $game) {
+    $id = $game['id'];
+    $name = $page->escapeString($game['name']);
+    $year = $game['releaseYear'];
+    $description = $game['shortDescription'];
 
     $page->appendContent(
-        "<a class='item-link' href='listGame.php?genreId={$id}'>{$description}</a>"
+        "<a class='item-link' href='listGame.php?gameId={$id}'>{$name} ({$year}) {$description}</a>"
     );
 }
 
