@@ -45,9 +45,11 @@ SELECT g.id,
        g.mac,  
        g.metacritic,
        g.developerId,
-       g.posterId
+       g.posterId,
+       p.jpeg
 FROM game g
 JOIN game_category gt ON (gt.gameId = g.id)
+JOIN poster p ON (p.id = g.posterId)
 WHERE categoryId = :id
 ORDER BY g.releaseYear, g.name
 SQL
