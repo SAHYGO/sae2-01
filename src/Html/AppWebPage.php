@@ -36,7 +36,7 @@ class AppWebPage extends WebPage
                             </svg>
                         </a>
                         <a href="#" title="Modifier" class="icon-link">
-                            <!-- Icône Edit supprimée -->
+                            <!-- SACHA J'ai supprimé l'icone edit car elle est pas utile ici -->
                         </a>
                     </div>
                 </header>
