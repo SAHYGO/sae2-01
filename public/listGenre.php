@@ -29,7 +29,7 @@ $page->setTitle('Jeux vidéo : ' . $genreName);
 $page->appendCssUrl('/css/listGenre-Categorie.css');
 
 $page->appendContent('<div class="section">');
-$page->appendContent('<h2 class="section-title">Jeux du genre : ' . $genreName . '</h2>');
+
 $page->appendContent('<div class="list">');
 
 foreach (GenreCollection::findByGenreId($genreId) as $game) {
