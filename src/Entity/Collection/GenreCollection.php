@@ -29,23 +29,6 @@ SQL
         return $genre->fetchAll(PDO::FETCH_CLASS, Genre::class);
     }
 
-    /** Méthode retournant un tableau contenant tous les jeux video
-     * d'un genre triés par ordre alphabétique.
-     * @return array
-     */
-    public static function findByCategoryId(int $categoryId): array
-    {
-        $game = MyPdo::getInstance()->prepare(
-            <<<'SQL'
-SELECT categoryId, gameId
-FROM game_category
-WHERE categoryId = :id
-SQL
-        );
-        $game->execute([':id' => $categoryId]);
-        return $game->fetchAll();
-    }
-
     /** Méthode retournant un tableau contenant tous les jeux vidéo
      * d'un genre triés par ordre alphabétique.
      * @return array

@@ -2,14 +2,30 @@
 
 declare(strict_types=1);
 
+use Entity\Category;
 use Entity\Collection\CategoryCollection;
 use Html\AppWebPage;
 
 require_once '../vendor/autoload.php';
 
-$categoryId =(int) $_GET['id'];
+if (!isset($_GET['id']) || !ctype_digit($_GET['id'])) {
+    echo "Paramètre 'id' manquant ou invalide.";
+    exit;
+}
 
-$page = new AppWebPage('Liste des catégories');
+$categoryId = (int) $_GET['id'];
+
+try {
+    $category = Category::findById($categoryId);
+} catch (Entity\Exception\EntityNotFoundException $e) {
+    echo "Catégorie non trouvée pour l'ID : $categoryId";
+    exit;
+}
+
+
+$page = new AppWebPage();
+$genreName = $page->escapeString($category->getDescription());
+$page->setTitle('Jeux vidéo : '.$genreName);
 
 $page->appendCssUrl('/css/index.css');
 
@@ -24,7 +40,7 @@ foreach (CategoryCollection::findByCategoryId($categoryId) as $game) {
     $description = $game['shortDescription'];
 
     $page->appendContent(
-        "<a class='item-link' href='listGame.php?gameId={$id}'>{$name} ({$year}) {$description}</a>"
+        "<a class='item-link' href='listGame.php?gameId={$id}'><h4>{$name} ({$year})</h4>  <p>{$description}</p></a>"
     );
 }
 
