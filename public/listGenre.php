@@ -28,7 +28,7 @@ foreach (GenreCollection::findByGenreId($genreId) as $game) {
     $description = $game['shortDescription'];
 
     $page->appendContent(
-        "<a class='item-link' href='listGame.php?gameId={$id}'>
+        "<a class='item-link' href='VideoGame.php?gameId={$id}'>
                     <div> <img class='poster' src='poster.php?posterId={$posterId}' alt='Poster de la série {$page->escapeString($game['name'])}'/> </div>
                     <div class='description'><h4>{$name} ({$year})</h4>  
                     <p>{$description}</p></div>
