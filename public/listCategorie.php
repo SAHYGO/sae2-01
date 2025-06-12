@@ -31,7 +31,7 @@ $page->appendCssUrl('/css/listGenre-Categorie.css');
 
 
 $page->appendContent('<div class="section">');
-$page->appendContent('<h2 class="section-title">Catégories</h2>');
+
 $page->appendContent('<div class="list">');
 
 foreach (CategoryCollection::findByCategoryId($categoryId) as $game) {
