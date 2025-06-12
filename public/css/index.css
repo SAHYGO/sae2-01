@@ -13,7 +13,7 @@ html, body {
 }
 
 .header {
-    position: relative;          /* pour pouvoir positionner le titre */
+    position: relative;
     display: flex;
     align-items: center;
     padding: 10px;
@@ -27,11 +27,11 @@ html, body {
     transform: translateX(-50%);
     margin: 0;
     font-size: 1.5em;
-    pointer-events: none;       /* évite de bloquer les clics */
+    pointer-events: none;
 }
 
 .header-actions {
-    margin-left: auto;           /* pousse les icônes à droite */
+    margin-left: auto;
     display: flex;
     gap: 10px;
 }
