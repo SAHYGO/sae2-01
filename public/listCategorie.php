@@ -22,25 +22,27 @@ try {
     exit;
 }
 
-
 $page = new AppWebPage();
-$genreName = $page->escapeString($category->getDescription());
-$page->setTitle('Jeux vidéo : '.$genreName);
+$categoryName = $page->escapeString($category->getDescription());
+$page->setTitle('Jeux vidéo : ' . $categoryName);
 
-$page->appendCssUrl('/css/index.css');
+$page->appendCssUrl('/css/listGenre-Categorie.css');
 
 $page->appendContent('<div class="section">');
-$page->appendContent('<h2 class="section-title">Catégories</h2>');
+
 $page->appendContent('<div class="list">');
 
 foreach (CategoryCollection::findByCategoryId($categoryId) as $game) {
     $id = $game['id'];
     $name = $page->escapeString($game['name']);
     $year = $game['releaseYear'];
-    $description = $game['shortDescription'];
+    $description = $page->escapeString($game['shortDescription']);
 
     $page->appendContent(
-        "<a class='item-link' href='listGame.php?gameId={$id}'><h4>{$name} ({$year})</h4>  <p>{$description}</p></a>"
+        "<a class='item-link' href='listGame.php?gameId={$id}'>
+            <h4>{$name} ({$year})</h4>
+            <p>{$description}</p>
+        </a>"
     );
 }
 

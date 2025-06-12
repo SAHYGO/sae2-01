@@ -8,26 +8,41 @@ use Html\AppWebPage;
 
 require_once '../vendor/autoload.php';
 
+if (!isset($_GET['id']) || !ctype_digit($_GET['id'])) {
+    echo "Paramètre 'id' manquant ou invalide.";
+    exit;
+}
+
 $genreId = (int) $_GET['id'];
-$genre = Genre::findById($genreId);
+
+try {
+    $genre = Genre::findById($genreId);
+} catch (Entity\Exception\EntityNotFoundException $e) {
+    echo "Genre non trouvé pour l'ID : $genreId";
+    exit;
+}
 
 $page = new AppWebPage();
 $genreName = $page->escapeString($genre->getDescription());
-$page->setTitle('Jeux vidéo : '.$genreName);
+$page->setTitle('Jeux vidéo : ' . $genreName);
 
-$page->appendCssUrl('/css/index.css');
+$page->appendCssUrl('/css/listGenre-Categorie.css');
 
 $page->appendContent('<div class="section">');
+
 $page->appendContent('<div class="list">');
 
 foreach (GenreCollection::findByGenreId($genreId) as $game) {
     $id = $game['id'];
     $name = $page->escapeString($game['name']);
     $year = $game['releaseYear'];
-    $description = $game['shortDescription'];
+    $description = $page->escapeString($game['shortDescription']);
 
     $page->appendContent(
-        "<a class='item-link' href='listGame.php?gameId={$id}'><div class='poster'></div><h4>{$name} ({$year})</h4>  <p>{$description}</p></a>"
+        "<a class='item-link' href='listGame.php?gameId={$id}'>
+            <h4>{$name} ({$year})</h4>
+            <p>{$description}</p>
+        </a>"
     );
 }
 
