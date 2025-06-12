@@ -20,7 +20,7 @@ $webPage->appendContent('<div class="section"><h2 class="section-title">Genres</
 foreach ($allGenre as $genre) {
     $id = $genre->getId();
     $description = $webPage->escapeString($genre->getDescription());
-    $webPage->appendContent("<a class='item-link' href='listGenre.php?type=genre id={$id}'>{$description}</a>");
+    $webPage->appendContent("<a class='item-link' href='listGenre.php?type=genre&id={$id}'>{$description}</a>");
 }
 $webPage->appendContent('</div></div>');
 
@@ -28,7 +28,7 @@ $webPage->appendContent('<div class="section"><h2 class="section-title">Catégor
 foreach ($allCategories as $category) {
     $id = $category->getId();
     $description = $webPage->escapeString($category->getDescription());
-    $webPage->appendContent("<a class='item-link' href='listCategorie.php?type=category id={$id}'>{$description}</a>");
+    $webPage->appendContent("<a class='item-link' href='listCategorie.php?type=category&id={$id}'>{$description}</a>");
 }
 $webPage->appendContent('</div></div>');
 
