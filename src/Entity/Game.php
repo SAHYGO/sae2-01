@@ -2,6 +2,8 @@
 
 namespace Entity;
 
+use Database\MyPdo;
+
 class Game
 {
     private int $id;
@@ -12,8 +14,8 @@ class Game
     protected int $windows;
     protected int $linux;
     protected int $mac;
-    protected int $metacritic;
-    protected int $developerId;
+    protected ?int $metacritic;
+    protected ?int $developerId;
     protected int $posterId;
 
     public function getId(): int
@@ -56,12 +58,12 @@ class Game
         return $this->linux;
     }
 
-    public function getMetacritic(): int
+    public function getMetacritic(): int | null
     {
         return $this->metacritic;
     }
 
-    public function getDeveloperId(): int
+    public function getDeveloperId(): int | null
     {
         return $this->developerId;
     }
@@ -69,5 +71,34 @@ class Game
     public function getPosterId(): int
     {
         return $this->posterId;
+    }
+
+    public static function findById(int $gameId): Game
+    {
+        $stmtGame = MyPDO::getInstance()->prepare(
+            <<<'SQL'
+            SELECT id, 
+                   name, 
+                   releaseYear, 
+                   shortDescription, 
+                   price, 
+                   windows, 
+                   linux, 
+                   mac, 
+                   metacritic, 
+                   developerId,
+                   posterId
+            FROM game
+            WHERE id = ?
+            SQL
+        );
+
+        $stmtGame->bindParam(1, $gameId);
+        $stmtGame->execute();
+
+        if (($game = $stmtGame->fetchObject(Game::class)) === false) {
+            throw new Exception\EntityNotFoundException();
+        }
+        return $game;
     }
 }
