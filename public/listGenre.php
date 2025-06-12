@@ -22,12 +22,17 @@ $page->appendContent('<div class="list">');
 
 foreach (GenreCollection::findByGenreId($genreId) as $game) {
     $id = $game['id'];
+    $posterId = $game['posterId'];
     $name = $page->escapeString($game['name']);
     $year = $game['releaseYear'];
     $description = $game['shortDescription'];
 
     $page->appendContent(
-        "<a class='item-link' href='listGame.php?gameId={$id}'><div class='poster'></div><h4>{$name} ({$year})</h4>  <p>{$description}</p></a>"
+        "<a class='item-link' href='listGame.php?gameId={$id}'>
+                    <img class='poster' src='poster.php?posterId={$posterId}' alt='Poster de la série {$page->escapeString($game['name'])}'/>
+                    <h4>{$name} ({$year})</h4>  
+                    <p>{$description}</p>
+                 </a>"
     );
 }
 

@@ -25,11 +25,12 @@ class Genre
             <<<'SQL'
             SELECT id, description
             FROM genre
-            WHERE id = :genreId
+            WHERE id = ?
             SQL
         );
 
-        $stmtGenre->execute([':genreId' => $genreId]);
+        $stmtGenre->bindParam(1, $genreId);
+        $stmtGenre->execute();
 
         if (($genre = $stmtGenre->fetchObject(Genre::class)) === false) {
             throw new Exception\EntityNotFoundException();
