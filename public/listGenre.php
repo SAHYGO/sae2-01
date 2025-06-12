@@ -3,14 +3,17 @@
 declare(strict_types=1);
 
 use Entity\Collection\GenreCollection;
+use Entity\Genre;
 use Html\AppWebPage;
 
 require_once '../vendor/autoload.php';
 
-$genreId =(int) $_GET['id'];
-$category =
+$genreId = (int) $_GET['id'];
+$genre = Genre::findById($genreId);
 
-$page = new AppWebPage('Jeux vidéo : ');
+$page = new AppWebPage();
+$genreName = $page->escapeString($genre->getDescription());
+$page->setTitle('Jeux vidéo : '.$genreName);
 
 $page->appendCssUrl('/css/index.css');
 
@@ -24,7 +27,7 @@ foreach (GenreCollection::findByGenreId($genreId) as $game) {
     $description = $game['shortDescription'];
 
     $page->appendContent(
-        "<a class='item-link' href='listGame.php?gameId={$id}'>{$name} ({$year}) {$description}</a>"
+        "<a class='item-link' href='listGame.php?gameId={$id}'><div class='poster'></div><h4>{$name} ({$year})</h4>  <p>{$description}</p></a>"
     );
 }
 

@@ -2,6 +2,8 @@
 
 namespace Entity;
 
+use Database\MyPdo;
+
 class Genre
 {
     private int $id;
@@ -16,4 +18,23 @@ class Genre
     {
         return $this->description;
     }
+
+    public static function findById(int $genreId): Genre
+    {
+        $stmtGenre = MyPDO::getInstance()->prepare(
+            <<<'SQL'
+            SELECT id, description
+            FROM genre
+            WHERE id = :genreId
+            SQL
+        );
+
+        $stmtGenre->execute([':genreId' => $genreId]);
+
+        if (($genre = $stmtGenre->fetchObject(Genre::class)) === false) {
+            throw new Exception\EntityNotFoundException();
+        }
+        return $genre;
+    }
+
 }
