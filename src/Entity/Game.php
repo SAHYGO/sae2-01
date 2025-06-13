@@ -210,7 +210,7 @@ DELETE FROM game
 WHERE id = :game
 SQL
         );
-        $deleteGame->execute([':tvShowId' => $this->getId()]);
+        $deleteGame->execute([':gameId' => $this->getId()]);
         $this->setId((int)null);
         return $this;
     }
@@ -241,7 +241,7 @@ SQL
         return $this;
     }
 
-    public static function create(string $name, string $releaseYear, string $shortDescription, string $price, int $windows, int $linux, int $mac, int $developerId ,int $posterId, ?int $id): Game
+    public static function create(string $name, int $releaseYear, string $shortDescription, int $price, int $windows, int $linux, int $mac, int $developerId ,int $posterId, ?int $id): Game
     {
         $game = new Game();
         $game->setName($name);
