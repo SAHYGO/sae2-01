@@ -44,6 +44,28 @@ $developer = Developer::findById($developerId);
 
 $webPage->appendContent("<p>{$developer->getName()}</p>");
 
+$categories = $game->getAllCategory();
 
+$webPage->appendContent("<div class='category'<h2>Catégories : </h2> <p> ");
+
+foreach($categories as $category){
+    $idCat = $category->getId();
+    $descriptionCat = $category->getDescription();
+    $webPage->appendContent("<a class='item-link' href='listCategorie.php?type=genre&id={$idCat}'>{$descriptionCat}</a>");
+}
+
+$webPage->appendContent("</p></div");
+
+$genres = $game->getAllGenres();
+
+$webPage->appendContent("<div class='genre'<h2>Genres : </h2> <p> ");
+
+foreach($genres as $genre){
+    $idGenre = $genre->getId();
+    $descriptionGenre = $genre->getDescription();
+    $webPage->appendContent("<a class='item-link' href='listGenre.php?type=category&id={$idGenre}'>{$descriptionGenre}</a>");
+}
+
+$webPage->appendContent("</p></div");
 
 echo $webPage->toHTML();
