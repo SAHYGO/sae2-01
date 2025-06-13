@@ -3,6 +3,8 @@
 namespace Entity;
 
 use Database\MyPdo;
+use Entity\Exception\EntityNotFoundException;
+use PDO;
 
 class Game
 {
@@ -100,5 +102,48 @@ class Game
             throw new Exception\EntityNotFoundException();
         }
         return $game;
+    }
+
+    public function getAllCategory(): array
+    {
+        $stmt = MyPdo::getInstance()->prepare(
+            <<<SQL
+            SELECT id, description
+            FROM category
+            JOIN game_category ON category.id = game_category.categoryId
+            WHERE game_category.gameId = :id
+        SQL
+        );
+
+        $stmt->execute(['id' => $this->getId()]);
+        $stmt->setFetchMode(PDO::FETCH_CLASS, Category::class);
+        $category = $stmt->fetchAll();
+
+        if (!$category) {
+            throw new EntityNotFoundException("La catégorie avec l’ID : " . $this->getId() . "est introuvable");
+        }
+
+        return $category;
+    }
+
+    public function getAllGenres(): array
+    {
+        $stmt = MyPdo::getInstance()->prepare(
+            <<<SQL
+            SELECT id, description
+            FROM genre
+            JOIN game_genre ON genre.id = game_genre.genreId
+            WHERE game_genre.gameId = :id
+        SQL
+        );
+
+        $stmt->execute(['id' => $this->getId()]);
+        $stmt->setFetchMode(PDO::FETCH_CLASS, Genre::class);
+        $genre = $stmt->fetchAll();
+
+        if (!$genre) {
+            throw new EntityNotFoundException("Le genre avec l'ID : " . $this->getId() . "est introuvable");
+        }
+        return $genre;
     }
 }
