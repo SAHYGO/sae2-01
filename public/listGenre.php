@@ -31,14 +31,14 @@ $page->appendCssUrl('/css/listGenre-Categorie.css');
 $page->appendContent('<div class="section">');
 $page->appendContent('<div class="list">');
 
-// Gestion du tri
+
 $sort = $_GET['sort'] ?? 'title';
 $validSorts = ['title', 'year'];
 if (!in_array($sort, $validSorts)) {
     $sort = 'title';
 }
 
-// Récupération et tri
+
 $games = GenreCollection::findByGenreId($genreId);
 
 usort($games, function ($a, $b) use ($sort) {
@@ -49,7 +49,7 @@ usort($games, function ($a, $b) use ($sort) {
     }
 });
 
-// Formulaire de tri
+
 $titleChecked = ($sort === 'title') ? 'checked' : '';
 $yearChecked = ($sort === 'year') ? 'checked' : '';
 
@@ -63,7 +63,7 @@ $page->appendContent('
     </form>
 ');
 
-// Affichage des jeux triés
+
 foreach ($games as $game) {
     $id = $game['id'];
     $posterId = $game['posterId'];
