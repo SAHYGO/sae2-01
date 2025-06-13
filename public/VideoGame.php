@@ -19,7 +19,7 @@ $id = $game->getId();
 $posterId = $game->getPosterId();
 $title = $game->getName();
 $price = $game->getPrice() / 100;
-$developer = Developer::findById($game->getDeveloperId());
+
 
 $webPage->setTitle('Jeu Vidéo - ' . $title);
 
@@ -66,7 +66,21 @@ if ($game->getWindows() === 1) {
 $webPage->appendContent("</div>");
 
 $webPage->appendContent("<div class='year'><p>{$game->getReleaseYear()}</p></div>");
-$webPage->appendContent("<div class='developer'><p>Développeur : {$developer->getName()}</p></div>");
+
+if($game->getDeveloperId() !== null){
+    $developer = Developer::findById($game->getDeveloperId());
+    if($developer !== null){
+        $dev = $developer->getName();
+    }
+    else{
+        $dev = 'Non renseigné';
+    }
+}
+else{
+    $dev = 'Non renseigné';
+}
+
+$webPage->appendContent("<div class='developer'><p>Développeur : {$dev}</p></div>");
 $webPage->appendContent("</div>"); // end left-col
 
 /* === RIGHT COLUMN === */
