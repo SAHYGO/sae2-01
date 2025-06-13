@@ -31,17 +31,17 @@ $page->appendCssUrl('/css/listGenre-Categorie.css');
 $page->appendContent('<div class="section">');
 $page->appendContent('<div class="list">');
 
-// Gérer le tri
+
 $sort = $_GET['sort'] ?? 'title';
 $validSorts = ['title', 'year'];
 if (!in_array($sort, $validSorts)) {
     $sort = 'title';
 }
 
-// Récupération des jeux associés à la catégorie
+
 $games = CategoryCollection::findByCategoryId($categoryId);
 
-// Tri personnalisé
+
 usort($games, function ($a, $b) use ($sort) {
     if ($sort === 'title') {
         return strcmp($a['name'], $b['name']);
@@ -50,11 +50,11 @@ usort($games, function ($a, $b) use ($sort) {
     }
 });
 
-// Boutons radio
+
 $titleChecked = ($sort === 'title') ? 'checked' : '';
 $yearChecked = ($sort === 'year') ? 'checked' : '';
 
-// Formulaire de tri
+
 $page->appendContent('<div class="section">');
 $page->appendContent('
     <form method="GET" class="sort-form">
@@ -65,7 +65,7 @@ $page->appendContent('
     </form>
 ');
 
-// Boucle sur les jeux triés
+
 foreach ($games as $game) {
     $id = $game['id'];
     $posterId = $game['posterId'];

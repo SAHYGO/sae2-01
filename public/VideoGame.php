@@ -23,7 +23,7 @@ $price = $game->getPrice() / 100;
 
 $webPage->setTitle('Jeu Vidéo - ' . $title);
 
-/* === Modifier === */
+
 $webPage->appendContent("
 <a href='admin/game-form.php?gameId={$id}' class='icon-link' title='Modifier'>
     <button>
@@ -33,7 +33,7 @@ $webPage->appendContent("
     </button>
 </a>");
 
-/* === Supprimer === */
+
 $webPage->appendContent("
 <a href='admin/game-delete.php?gameId={$id}' class='icon-link' title='Supprimer' onclick='return confirm(\"Confirmer la suppression ?\")'>
     <button>
@@ -43,13 +43,13 @@ $webPage->appendContent("
     </button>
 </a>");
 
-$webPage->appendContent("</div>"); // .header-actions
+$webPage->appendContent("</div>"); 
 $webPage->appendContent("</header>");
 
-/* === MAIN GRID CONTAINER === */
+
 $webPage->appendContent("<div class='container'>");
 $webPage->appendContent("<div class='descGame'>");
-/* === LEFT COLUMN === */
+
 $webPage->appendContent("<div class='left-col'>");
 $webPage->appendContent("<img class='poster' src='poster.php?posterId={$posterId}' alt='Poster du jeu {$webPage->escapeString($title)}'/>");
 
@@ -81,9 +81,9 @@ else{
 }
 
 $webPage->appendContent("<div class='developer'><p>Développeur : {$dev}</p></div>");
-$webPage->appendContent("</div>"); // end left-col
+$webPage->appendContent("</div>"); 
 
-/* === RIGHT COLUMN === */
+
 $webPage->appendContent("<div class='right-col'>");
 
 $webPage->appendContent("<div class='critic-price'>");
@@ -104,10 +104,10 @@ $webPage->appendContent("</div>");
 
 $webPage->appendContent("<div class='description'><p>{$game->getShortDescription()}</p></div>");
 
-$webPage->appendContent("</div>"); // end right-col
-$webPage->appendContent("</div>"); // end descGame
+$webPage->appendContent("</div>"); 
+$webPage->appendContent("</div>"); 
 
-/* === METADATA SECTION === */
+
 $webPage->appendContent("<div class='meta-section'></div><div class='bas'>");
 
 $webPage->appendContent("<div class='category'><h2>Catégories :</h2><p>");
@@ -122,8 +122,8 @@ foreach ($game->getAllGenres() as $genre) {
 }
 $webPage->appendContent("</p></div>");
 
-$webPage->appendContent("</div>"); // end bas
-$webPage->appendContent("</div>"); // end container
+$webPage->appendContent("</div>"); 
+$webPage->appendContent("</div>"); 
 
 echo $webPage->toHTML();
 

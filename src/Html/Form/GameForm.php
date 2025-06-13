@@ -42,23 +42,22 @@ class GameForm
 
         $posterId = (!empty($_POST['posterId']) && ctype_digit($_POST['posterId'])) ? (int) $_POST['posterId'] : null;
 
-        // Création de l'objet Game
+        
         $this->game = Game::create($name, $releaseYear, $shortDescription, $windows, $linux, $mac, $posterId, $id);
 
-        // On suppose que Game::create crée un nouvel objet sans catégories/genres liés
+       
 
-        // Gestion des catégories sélectionnées
+        
         if (!empty($_POST['categories']) && is_array($_POST['categories'])) {
             foreach ($_POST['categories'] as $catId) {
                 if (ctype_digit($catId)) {
-                    // Ici on ajoute la catégorie dans une propriété privée temporaire (car Game n'a pas addCategory)
-                    // On va stocker dans un attribut temporaire pour traitement ultérieur
+                    
                     $this->selectedCategoryIds[] = (int) $catId;
                 }
             }
         }
 
-        // Gestion des genres sélectionnés
+        
         if (!empty($_POST['genres']) && is_array($_POST['genres'])) {
             foreach ($_POST['genres'] as $genreId) {
                 if (ctype_digit($genreId)) {
@@ -102,7 +101,7 @@ class GameForm
         $posterId = $game?->getPosterId() ?? '';
         $id = $game?->getId() ?? '';
 
-        // Récupérer catégories et genres associés au jeu via collections spécialisées
+
         $selectedCategoryIds = [];
         $selectedGenreIds = [];
 
@@ -111,7 +110,7 @@ class GameForm
             $selectedGenreIds = array_map(fn($genre) => $genre->getId(), GameGenreCollection::findByGameId($game->getId()));
         }
 
-        // Si des données viennent d'un post invalide (formulaire soumis avec erreurs), utiliser ces IDs en priorité
+        
         if (!empty($this->selectedCategoryIds)) {
             $selectedCategoryIds = $this->selectedCategoryIds;
         }
@@ -119,7 +118,7 @@ class GameForm
             $selectedGenreIds = $this->selectedGenreIds;
         }
 
-        // Récupérer toutes les catégories
+        
         $categoriesHtml = '';
         foreach (CategoryCollection::findAll() as $category) {
             $checked = in_array($category->getId(), $selectedCategoryIds) ? 'checked' : '';
@@ -129,7 +128,7 @@ class GameForm
             HTML;
         }
 
-        // Récupérer tous les genres
+        
         $genresHtml = '';
         foreach (GenreCollection::findAll() as $genre) {
             $checked = in_array($genre->getId(), $selectedGenreIds) ? 'checked' : '';
