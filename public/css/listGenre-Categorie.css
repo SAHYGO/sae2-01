@@ -20,7 +20,7 @@ body {
     flex-direction: column;
 }
 
-/* Décalage sous le header pour ne rien cacher */
+
 .section {
     width: 100%;
     max-width: 1000px;
@@ -31,14 +31,14 @@ body {
     border: 1px solid #2a475e;
 }
 
-/* Conteneur des jeux */
+
 .list {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-/* Lien contenant image + description */
+
 .item-link {
     display: flex;
     align-items: center;
@@ -52,19 +52,19 @@ body {
     color: #c7d5e0;
 }
 
-/* Alternance gauche/droite */
+
 .item-link:nth-child(even) {
     flex-direction: row-reverse;
 }
 
-/* Hover effet */
+
 .item-link:hover {
     transform: scale(1.02);
     background-color: #34495e;
     border-color: #66c0f4;
 }
 
-/* Image */
+
 .poster {
     width: 500px;
     height: auto;
@@ -72,14 +72,14 @@ body {
     flex-shrink: 0;
 }
 
-/* Bloc texte */
+
 .description {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
 }
 
-/* Titre (nom + année) sur une seule ligne */
+
 .description h4 {
     margin: 0 0 6px 0;
     font-size: 1.1em;
@@ -89,7 +89,7 @@ body {
     text-overflow: ellipsis;
 }
 
-/* Description */
+
 .description p {
     margin: 0;
     font-size: 0.95em;
@@ -97,7 +97,7 @@ body {
     line-height: 1.4em;
 }
 
-/* Footer */
+
 .footer {
     border-top: 1px solid #2a475e;
     text-align: center;
