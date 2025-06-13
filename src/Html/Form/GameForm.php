@@ -8,7 +8,7 @@ use Entity\Game;
 use Html\StringEscaper;
 use Entity\Exception\ParameterException;
 
-class gameForm
+class GameForm
 {
     use StringEscaper;
     private ?Game $game;
@@ -72,38 +72,51 @@ class gameForm
             $posterId = null;
         }
 
-        $this->game = Game::create($name, $releaseYear, $shortDescription, $windows, $linux, $mac, $posterId, $id);
+        $this->game = Game::create($name, $releaseYear, $shortDescription, $windows, (int) $linux, (int) $mac, $posterId, $id);
 
         return;
     }
 
     public function getHtmlForm(string $action): string
     {
-        return  <<<HTML
-        <h1>{$this->tvShow->getName()}</h1>
+        return <<<HTML
+        <h1>{$this->game->getName()}</h1>
             <form method="post" action="{$action}">
-                <input name="id" type="hidden" value="{$this->tvShow->getId()}">
+                <input name="id" type="hidden" value="{$this->game->getId()}">
                 
                     <div class="F_name">
                         <label for="nom">Nom: </label>
-                        <input name="name" type="text" value="{$this->escapeString($this->tvShow->getName())}" required>
+                        <input name="name" type="text" value="{$this->escapeString($this->game->getName())}" required>
                     </div>
                     
-                    <div class="F_originalName">
-                        <label for="nom_original">Nom original : </label>
-                        <input name="originalName" type="text" value="{$this->escapeString($this->tvShow->getOriginalName())}" required>
+                    <div class="F_releaseYear">
+                        <label for="releaseYear">Date de sortie : </label>
+                        <input name="releaseYear" type="text" value="{$this->game->getReleaseYear()}" required>
                     </div>
                     
-                    <div class="F_homepage">
-                        <label for="page_accueil">Homepage: </label>
-                        <input name="homepage" type="text" value="{$this->escapeString($this->tvShow->getHomepage())}" required>
+                    <div class="F_shortDesc">
+                        <label for="description">Homepage: </label>
+                        <input name="shortDesc" type="text" value="{$this->escapeString($this->game->getShortDescription())}" required>
                     </div>
                     
-                    <div class="F_overview">
-                        <label for="description">Description: </label>
-                        <input name="overview" type="text" value="{$this->escapeString($this->tvShow->getOverview())}" required>
+                    <div class="F_windows">
+                        <label for="windows">Windows : </label>
+                        <input name="windows" type="button" value="{$this->game->getWindows()}" required>
                     </div>
-                        <input name="posterId" type="hidden" value="{$this->tvShow->getPosterId()}">
+                    <div class="F_linux">
+                    
+                        <label for="linux">Linux : </label>
+                        <input name="linux" type="button" value="{$this->game->getLinux()}" required>
+                    </div>
+                    <div class="F_mac">
+                        <label for="mac">Mac : </label>
+                        <input name="mac" type="button" value="{$this->game->getMac()}" required>
+                    </div>
+                    <div class="F_developer">
+                        <input name="developerId" type="hidden" value="{$this->game->getDeveloperId()}">
+                    </div>
+                    <div class="F_poster">
+                        <input name="posterId" type="hidden" value="{$this->game->getPosterId()}">
                     </div>
                 <button type="submit">Enregistrer</button>
             </form>

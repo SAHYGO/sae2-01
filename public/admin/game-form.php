@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 use Entity\Exception\EntityNotFoundException;
 use Entity\Exception\ParameterException;
-use Html\Form\gameForm;
+use Html\Form\GameForm;
 use Html\WebPage;
 use Entity\Game;
 
 try {
     if (!isset($_GET['gameId']) || !ctype_digit($_GET['gameId'])) {
         $game = new Game();
-        $form = new Game(null);
+        $form = new GameForm(null);
         $webPage = new WebPage();
         $webPage->setTitle("Modifier un jeu");
         $webPage->appendContent($form->getHtmlForm("game-save.php"));
         echo $webPage->toHTML();
     }
     $game = Game::findById(intval($_GET['gameId']));
-    $form = new Game($game);
+    $form = new GameForm($game);
     $webPage = new WebPage();
     $webPage->setTitle("Modifier un jeu");
     $webPage->appendContent($form->getHtmlForm("game-save.php"));
