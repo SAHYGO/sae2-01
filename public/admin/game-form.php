@@ -2,31 +2,31 @@
 
 declare(strict_types=1);
 
+use Html\AppWebPage;
+use Entity\Game;
+use Html\Form\GameForm;
 use Entity\Exception\EntityNotFoundException;
 use Entity\Exception\ParameterException;
-use Html\Form\GameForm;
-use Html\WebPage;
-use Entity\Game;
 
 try {
-    if (!isset($_GET['gameId']) || !ctype_digit($_GET['gameId'])) {
-        $game = new Game();
-        $form = new GameForm(null);
-        $webPage = new WebPage();
-        $webPage->setTitle("Modifier un jeu");
-        $webPage->appendContent($form->getHtmlForm("game-save.php"));
-        echo $webPage->toHTML();
+    $webPage = new AppWebPage('Form');
+    $game = null;
+
+    if (isset($_GET['gameId'])) {
+        if (ctype_digit($_GET['gameId'])) {
+            $gameId = (int) $_GET['gameId'];
+            $game = Game::findById($gameId);
+        } else {
+            throw new ParameterException("The parameter isn't valid.");
+        }
     }
-    $game = Game::findById(intval($_GET['gameId']));
-    $form = new GameForm($game);
-    $webPage = new WebPage();
-    $webPage->setTitle("Modifier un jeu");
-    $webPage->appendContent($form->getHtmlForm("game-save.php"));
 
+    $gameForm = new GameForm($game);
+    $htmlForm = $gameForm->getHtmlForm('game-save.php');
+    $webPage->appendContent($htmlForm);
     echo $webPage->toHTML();
-
 } catch (ParameterException) {
-    echo "hey";
+    http_response_code(400);
 } catch (EntityNotFoundException) {
     http_response_code(404);
 } catch (Exception) {

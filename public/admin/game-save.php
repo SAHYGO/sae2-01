@@ -6,7 +6,8 @@ use Entity\Exception\ParameterException;
 use Html\Form\GameForm;
 
 try {
-    $gameForm = new gameForm();
+
+    $gameForm = new GameForm();
     $gameForm->setEntityFromQueryString();
 
     $gameForm->getGame()->save();
