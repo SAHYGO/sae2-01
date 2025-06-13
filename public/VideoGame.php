@@ -67,7 +67,18 @@ $webPage->appendContent("</div>"); // end left-col
 $webPage->appendContent("<div class='right-col'>");
 
 $webPage->appendContent("<div class='critic-price'>");
-$webPage->appendContent("<div class='critic'><p>{$game->getMetacritic()}</p></div>");
+$score = $game->getMetacritic();
+
+if($score !== null){
+    $score = "{$score}/100";
+}
+else{
+    $score = "Pas de note";
+}
+$webPage->appendContent("<div class='critic'><p>{$score}</p></div>");
+
+
+
 $webPage->appendContent("<div class='price'><p>{$price}€</p></div>");
 $webPage->appendContent("</div>");
 
